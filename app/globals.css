@@ -1,0 +1,180 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   THE MERCH HQ — shadcn tokens mapped to the brand palette.
+   BONE #F2EAE3 · WARM GRAY #D0C9C3 · SETIENCE RED #FF073A
+   ALMOST BLACK #131211 · BLACKOUT #000000
+   App is dark-only, so :root and .dark carry the same values.
+   ============================================================ */
+@layer base {
+  :root,
+  .dark {
+    --background: 24 11% 4%; /* ink-800 */
+    --foreground: 27 33% 92%; /* bone */
+
+    --card: 20 6% 10%; /* ink-600 */
+    --card-foreground: 27 33% 92%;
+
+    --popover: 20 6% 10%;
+    --popover-foreground: 27 33% 92%;
+
+    --primary: 348 100% 51%; /* SETIENCE RED — the shout */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 20 5% 13%; /* ink-500 */
+    --secondary-foreground: 27 33% 92%;
+
+    --muted: 20 6% 10%;
+    --muted-foreground: 28 6% 51%; /* bone-500 */
+
+    --accent: 20 5% 13%; /* subtle hover surface (NOT the brand red) */
+    --accent-foreground: 27 33% 92%;
+
+    --destructive: 348 90% 48%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 24 6% 16%; /* line */
+    --input: 24 6% 16%;
+    --ring: 348 100% 51%;
+
+    --radius: 1rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    @apply font-display font-bold tracking-tight text-bone-50;
+    line-height: 1.04;
+  }
+
+  /* Pointer-events fall-through: mouse movement over the empty areas of the
+     page passes down to the Spline backdrop canvas (fixed, z-0) so the 3D
+     scene reacts to the cursor. The whole content layer is transparent to the
+     pointer; interactive + hover-animated elements re-enable their own pointer
+     events so links, buttons and card hovers still work. */
+  .content-layer {
+    pointer-events: none;
+  }
+  .content-layer a,
+  .content-layer button,
+  .content-layer input,
+  .content-layer textarea,
+  .content-layer select,
+  .content-layer label,
+  .content-layer summary,
+  .content-layer [data-interactive="true"] {
+    pointer-events: auto;
+  }
+}
+
+@layer utilities {
+  /* Slashed mono eyebrow — /ABOUT US/ */
+  .eyebrow {
+    @apply inline-flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-bone-300;
+  }
+  .eyebrow::before,
+  .eyebrow::after {
+    content: "/";
+    @apply text-primary;
+  }
+
+  /* Halftone print texture used on graphic panels */
+  .bg-halftone {
+    background-image: radial-gradient(
+      rgba(255, 255, 255, 0.045) 1px,
+      transparent 1px
+    );
+    background-size: 20px 20px;
+  }
+  .bg-glow {
+    background-image: radial-gradient(
+        circle at 72% 34%,
+        rgba(255, 7, 58, 0.15),
+        transparent 45%
+      ),
+      radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: auto, 20px 20px;
+  }
+
+  /* Circular arrow chip inside pill buttons rotates on hover */
+  .group:hover .chip-rotate {
+    transform: rotate(45deg);
+  }
+
+  /* ---- Fluted-glass backdrop textures ------------------------------
+     Vertical ribbed "fluted glass": a coarse groove rhythm plus a finer
+     striation, each a thin bright rib beside a soft dark groove. Laid
+     over the red/black blobs it reads as crimson light diffused through
+     frosted grooves. Semi-transparent, so the blobs bleed through. */
+  .bg-fluted {
+    background-image: repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.05) 0px,
+        rgba(255, 255, 255, 0.015) 1px,
+        rgba(0, 0, 0, 0) 2px,
+        rgba(0, 0, 0, 0.14) 7px,
+        rgba(0, 0, 0, 0) 13px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.028) 0px,
+        rgba(0, 0, 0, 0) 1px,
+        rgba(0, 0, 0, 0) 4px
+      );
+    background-size: 13px 100%, 4px 100%;
+  }
+  /* A faint horizontal warp so the ribs feel refracted, not printed. */
+  .bg-fluted-warp {
+    background-image: repeating-linear-gradient(
+      90deg,
+      rgba(255, 7, 58, 0.05) 0px,
+      rgba(255, 7, 58, 0) 3px,
+      rgba(255, 7, 58, 0) 11px
+    );
+    background-size: 11px 100%;
+  }
+  /* Fine film grain via fractal noise — kept very low so it only breaks
+     up gradient banding, never reads as visible speckle. */
+  .bg-noise {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Scroll reveal now handled by GSAP ScrollTrigger in Reveal.tsx.
+     gsap.from means content stays visible when JS is off — no CSS fallback
+     needed. */
+
+  .stamp-spin-group {
+    transform-origin: 60px 60px;
+    animation: stamp-spin 24s linear infinite;
+  }
+  @keyframes stamp-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  .stamp-spin-group {
+    animation: none !important;
+    scroll-behavior: auto;
+  }
+}

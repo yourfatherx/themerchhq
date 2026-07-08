@@ -1,0 +1,11 @@
+import { chromium } from "playwright-core";
+const OUT = "D:/themerchhq/.shots";
+const browser = await chromium.launch({ channel: "msedge", headless: true });
+const m = await browser.newPage({ viewport: { width: 390, height: 844 } });
+await m.goto("http://localhost:3000", { waitUntil: "networkidle" });
+await m.waitForTimeout(600);
+await m.getByRole("button", { name: "Open menu" }).click();
+await m.waitForTimeout(400);
+await m.screenshot({ path: `${OUT}/m-menu-open.png` });
+await browser.close();
+console.log("DONE");
